@@ -18,8 +18,8 @@
 //   TARGET_HOURS     Hours of oplog to hold (default 72).
 //   LABEL            Free text printed in the output (for example the shard name).
 //
-// Required privilege: find on local.oplog.rs (built-in role clusterMonitor).
-// Requires MongoDB 4.4 or later ($bsonSize); HOURLY needs 5.1 or later ($tsSecond).
+// Required privileges: find and collStats on local.oplog.rs (built-in role clusterMonitor).
+// Requires MongoDB 4.4.2 or later (hello, $bsonSize); HOURLY needs 5.1 or later ($tsSecond).
 
 const TARGET_HOURS = Number(process.env.TARGET_HOURS || 72);
 const SAMPLE_MINUTES = Number(process.env.SAMPLE_MINUTES || 0);
